@@ -1,25 +1,8 @@
-Checking 18 source modules
+Checking 28 source modules
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-✔ [2081/2100] Built Height.SixOrbit (11s)
-✔ [2082/2100] Built Height.Frey (12s)
-✔ [2083/2100] Built Height.PowerCost (1.8s)
-✔ [2084/2100] Built Height.Endpoint (1.0s)
-✔ [2085/2100] Built Height.Character (1.0s)
-✔ [2086/2100] Built Height.Quartic (1.7s)
-✔ [2087/2100] Built Height.Twists (1.8s)
-✔ [2088/2100] Built Height.Four (1.0s)
-✔ [2089/2100] Built Height.Exceptions (1.4s)
-✔ [2090/2100] Built Height.Orbit (1.6s)
-✔ [2091/2100] Built Height.CubeOrbit (4.8s)
-✔ [2092/2100] Built Height.Families (1.5s)
-✔ [2093/2100] Built Height.Sharp (1.4s)
-✔ [2094/2100] Built Height.Stacky (1.6s)
-✔ [2095/2100] Built Height.SixBound (1.7s)
-✔ [2096/2100] Built Height.AllLevels (1.6s)
-✔ [2097/2100] Built Height.AllSharp (1.4s)
-✔ [2098/2100] Built Height.SixGap (1.3s)
-✔ [2099/2100] Built Height (1.1s)
-Build completed successfully (2100 jobs).
+✔ [2108/2110] Built Height.Article (987ms)
+✔ [2109/2110] Built Height (920ms)
+Build completed successfully (2110 jobs).
 'Frey.negativeResidueBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.residuePowerWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.residueExceptionCost' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -30,6 +13,12 @@ Build completed successfully (2100 jobs).
 'Frey.allResidueObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.allResidueNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.allResidueThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weightedRadicalSimultaneousGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weightedRadicalEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weightedRadicalLevelTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weightedRadicalGcdThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weightedRadicalResidueThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weightedRadicalTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.correction_eq' depends on axioms: [propext, Quot.sound]
 'Frey.correction_pair' depends on axioms: [propext, Quot.sound]
 'Frey.correctionSum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -160,6 +149,73 @@ Build completed successfully (2100 jobs).
 'Frey.residue_threshold_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.residue_local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.residue_unbounded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenSeedPsi' depends on axioms: [propext]
+'Frey.tenResidueRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenGcdRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenAbsDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenLogLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenSimultaneousGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenResidueObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenGcdObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenSequenceSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenGrowthOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenOrbitHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenBezout' depends on axioms: [propext, Quot.sound]
+'Frey.tenPAtFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenCoprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenThree' depends on axioms: [propext, Quot.sound]
+'Frey.tenStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenQuartic' depends on axioms: [propext, Quot.sound]
+'Frey.tenDifference' depends on axioms: [propext, Quot.sound]
+'Frey.tenIdentity' depends on axioms: [propext, Quot.sound]
+'Frey.tenRPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenNatural' depends on axioms: [propext]
+'Frey.tenSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenPolynomialBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenScaledGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.tenSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.score_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.roundUp_iff' depends on axioms: [propext]
+'Frey.Transfer.residue_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.charge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.charge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.charge_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.charge_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.score_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.retained_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.power_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.score_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.score_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.remaining_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.slack_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.positive_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.compare_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.transfer_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.identity_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.all_profiles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.combination_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.factor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.charge_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.defect_large' depends on axioms: [propext, Quot.sound]
+'Frey.Transfer.coefficient_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.new_indices_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.residue_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.four_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.Transfer.six_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.splitPower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.twistPos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.powerPartPos' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -176,4 +232,4 @@ Build completed successfully (2100 jobs).
 'Frey.boundedTwistReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.finitePairsOfDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.finiteJOfDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS. 156 theorem reports. Only Classical.choice, Quot.sound, propext allowed.
+PASS. 229 theorem reports. Only Classical.choice, Quot.sound, propext allowed.

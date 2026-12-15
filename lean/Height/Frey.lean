@@ -11,10 +11,8 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
 /-!
-Arithmetic and polynomial parts of the Frey division-field argument.
-The weighted prime sum below is an explicit function of natural numbers.
-Identification with the root discriminant up to the exceptional local terms
-requires the separate ramification theorem of the paper.
+Arithmetic estimates for the Frey j-height and an explicit weighted prime sum.
+The statements do not identify the sum with a division-field discriminant.
 -/
 @[expose] public section
 namespace Frey

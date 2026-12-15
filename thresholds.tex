@@ -19,44 +19,40 @@
 \date{December 14, 2026}
 \subjclass[2020]{11D75, 11G50, 11Y16}
 \keywords{$abc$ conjecture, weighted radicals, height inequalities, polynomial iterations, Lean}
-\hypersetup{pdftitle={Logarithmic endpoint obstructions for two weighted radicals in the abc conjecture},pdfauthor={Tom Maciejewski}}
-\makeatletter
-\g@addto@macro\@setauthors{%
-  \par\vspace{.55em}%
-  \begingroup\centering\normalfont\small
-  \href{https://certxiv.org/abs/certxiv:2612.00105v1}{\textbf{Published in certXiv}\enspace\texttt{certxiv:2612.00105v1}}\par
-  \endgroup}
-\makeatother
 \begin{document}
 \begin{abstract}
-Let $a,b$ be positive coprime integers and $c=a+b$.
-We study two prime sums on $abc$, one using the gcd of a valuation
-with $m$, the other using its residue modulo $m$.
-For every $m>3$, an upper bound for the Frey $j$-height in
-terms of the residue sum with bounded additive error requires
-a coefficient strictly greater than $6m/(m-3)$. At equality,
-explicit primitive triples force an additive error of at least
-$3(m-2)\log\log c/(m-3)-O_m(1)$. The same obstruction holds
-for the gcd sum when $4\mid m$ or $6\mid m$. For odd multiples
-of three the gcd sum requires at least $3\log\log c-O_m(1)$.
-The proof iterates three polynomial identities over the integers.
-Rational $abc$ implies sufficiency of every larger coefficient,
-and the family of these threshold statements implies rational $abc$.
-The arithmetic theorems are formalized in Lean~4.
+For positive coprime $a,b$ with $c=a+b$, we study two weighted
+prime sums on $abc$. The weights use either the residues of valuations
+modulo $m$ or their gcd with $m$. For the residue sum at every $m\ge5$
+and the gcd sum at every multiple of ten, a single sequence of primitive
+triples forces the error at coefficient $6m/(m-3)$ in a Frey
+$j$-height estimate to be at least $3(m-1)\log\log c/(m-3)-O_m(1)$.
+The construction preserves the square class of the quartic factor in
+a difference of fifth powers. Other families cover the residue sum
+at level four and the gcd sum at multiples of three or four above
+three. Rational $abc$ is equivalent to sufficiency of every larger
+coefficient across the indicated levels. A pointwise inequality
+also limits transfers based on degree bounds for new factors.
+The arithmetic results are formalized in Lean~4.
 \end{abstract}
 \maketitle
 
 \section{The two sums and the endpoint}
 
-Starting with $81+44=125$, we construct primitive triples
-$t^2+44s^6=r^3$ for which $3^{N+1}\mid t$ at step $N$.
-The power of three grows while its contribution stays zero
-at level six. In the notation below this gives, for arbitrarily large $c$,
+The first triple in our main construction is
 \[
-                    H-12G_6(abc)\ \ge\ 4\LL c-O(1).
+               5^5+7^5=19932=12\cdot1661 .
 \]
-The exponent two on $t$ matters. An iteration based on cubes gives
-only $3\LL c-O(1)$ in the same inequality.
+At every step two entries are fifth powers up to sign, and the
+quartic factor in their signed difference is $1661$ times a square.
+An increasing power of three divides the remaining linear factor.
+This gives a common sequence of triples for the first two rows of
+Theorem~\ref{thm:main}. For instance, at level ten we obtain
+\[
+ H-\frac{60}{7}G_{10}(abc)\ge\frac{27}{7}\log\log c-O(1)
+\]
+for arbitrarily large $c$. The construction controls the additive
+error at the critical coefficient. It gives no upper bound for all triples.
 
 Throughout, write $n=abc$, $L=\log c$, with natural logarithms,
 and let $\rad(n)$ be the product of the primes dividing $n$.
@@ -84,14 +80,16 @@ discriminant is needed.
 Let $m>3$. For each row of the table, there exist primitive
 triples of arbitrarily large $c$ with
 \begin{equation}\label{gap}
- H-A_m W_m(n)\ \ge\ B\LL c-C_m(B),\qquad
- C_m(B)=B\LL X+A_m\log E+\log256.
+ H-A_m W_m(n)\ \ge\ B\LL c-C_m(B,X,E),\qquad
+ C_m(B,X,E)=B\LL X+A_m\log E+\log256.
 \end{equation}
 \[
 \begin{array}{ccccl}
 \toprule
 \text{Condition}& B & \text{Degree} & (X,E) & \text{Construction}\\
 \midrule
+W_m=R_m,\ m\ge5 &3(m-1)/(m-3)&9&(2^{21},9966)&\eqref{five}\\
+W_m=G_m,\ 10\mid m &3(m-1)/(m-3)&9&(2^{21},9966)&\eqref{five}\\
 W_m=R_m,\ \text{all }m>3 &3(m-2)/(m-3)&9&(40,30)&\eqref{four}\\
 W_m=G_m,\ 4\mid m &3(m-2)/(m-3)&9&(40,30)&\eqref{four}\\
 W_m=G_m,\ 6\mid m &3(m-2)/(m-3)&9&(125,44)&\eqref{six}\\
@@ -105,8 +103,10 @@ $H\le A W_m(n)+O_{m,A}(1)$ requires $A>A_m$.
 \end{theorem}
 
 The lower bounds for $B$ are necessary conditions. We do not know
-whether a matching logarithmic upper error holds. When $6\mid m$ the degree-nine construction improves the cubic
-bound for $G_m$ by $3/(m-3)$ in the coefficient of $\LL c$.
+whether a matching logarithmic upper error holds. At overlaps
+one uses the largest $B$. The first row improves the third by
+$3/(m-3)$ at every $m\ge5$. For the gcd sum the second row adds,
+among others, level ten.
 
 \begin{theorem}\label{thm:equiv}
 Fix either choice $W$. Rational $abc$ is equivalent to the following
@@ -140,7 +140,17 @@ $m$. Their equations (6.19)--(6.20) use the product of the three
 power corrections and passage to large $m$ to recover $abc$.
 For a primitive triple the supports of its entries are disjoint,
 so the correction for $abc$ is the product of the three corrections.
-Our limiting argument follows this precedent. Their proof in
+To compare normalizations set $M_0=\max(a,b)$. Taking the
+logarithm of the height product on the left of (6.19) there gives
+\[
+ \frac{\log\Phi_m(abc)}m+\left(\frac3m-1\right)\log M_0
+ = R_m(abc)-(1-3/m)L+O_m(1).
+\]
+Indeed $M_0\le c\le2M_0$ and the omitted terms cost at most
+$\log\rad(2m)$. By \eqref{height}, multiplying this expression by
+$-A_m$ gives $H-A_mR_m(abc)+O_m(1)$. Thus it is the rate of
+negative excursions of this logarithmic height that the residue
+rows quantify. Our limiting argument follows this precedent. Their proof in
 \S5.2 uses cubic twists for the equal weights and quartic twists
 for mixed weights to obtain infinitely many points of bounded
 anticanonical height. Here the growing
@@ -155,12 +165,16 @@ of three branch points of equal prime order $m$.
 The hypotheses on covers in that result are separate from
 our elementary prime sums. The local factor also appears explicitly
 in Jakhar, Khanduja and Sangwan \cite[Theorem~1.1]{JKS}. For an
-irreducible $x^m-u$ under their hypotheses at the primes of $m$,
-the exponent at $p\mid u$, $p\nmid m$ is $m-\gcd(m,v_p(u))$
+irreducible $x^m-u$, suppose each $p\mid m$ either does not divide
+$u$ or satisfies $p\nmid v_p(u)$. Then the exponent at $p\mid u$, $p\nmid m$ is $m-\gcd(m,v_p(u))$
 in the field discriminant.
 
-The polynomial identities used below belong to the transformations
-studied by Vid\=unas \cite[\S\S2--4]{Vid}.
+The first three polynomial identities below belong to the transformations
+studied by Vid\=unas \cite[\S\S2--4]{Vid}. The fourth comes from
+the Jacobi quartic group law \cite[\S2]{HF}. The familiar
+factorization of $x^5+y^5$ in \cite[\S4]{BCDF} gives the quartic
+used here on replacing $y$ by $-y$. We keep the quartic in a fixed
+square class and force a growing power of three in the linear factor.
 We give the integer iterations, including the coprimality checks,
 because the power of a fixed prime gained at each step is essential.
 Our focus is the explicit lower error in \eqref{gap} for the two
@@ -231,7 +245,7 @@ Use $1/(1+\delta)\ge1-\delta$. Only one fixed level is used
 for each $\delta$.
 \end{proof}
 
-\section{Three integer iterations}
+\section{Four integer iterations}
 
 For $U,D>0$ and $e\mid m$ one has
 \begin{equation}\label{cost}
@@ -356,12 +370,69 @@ Finally $M\le F\le M^3$ by termwise comparison for positive
 $z,d$. Hence $c^3\le c'\le c^9$ and the size bounds follow.
 \end{proof}
 
+\begin{proposition}\label{iter10}
+For every $N\ge0$ there are coprime integers $u,v$ with $u$ even,
+$v$ odd, $3^{N+1}\mid u$, $5\nmid u$, and a positive integer $w$ such that
+\begin{equation}\label{quartic}
+ \Psi(u,v)=u^4+10u^2v^2+5v^4=1661w^2,\quad
+ 3\max(|u|,|v|)\le18^{9^N}.
+\end{equation}
+Put $x=v+u$, $y=v-u$. The absolute values of $x^5,y^5,x^5-y^5$
+can be ordered as a primitive triple with
+\begin{equation}\label{five}
+ abc=|xy|^5\cdot 2|u|\cdot1661w^2,\qquad
+ N<c\le(2^{21})^{9^N}.
+\end{equation}
+The three displayed factors of $abc$ are pairwise coprime.
+\end{proposition}
+
+\begin{proof}
+Start with $(u,v,w)=(6,1,1)$. Set
+\begin{align*}
+ P&=75v^8+200u^2v^6+30u^4v^4-u^8,\\
+ Q&=25v^8-30u^4v^4-40u^6v^2-3u^8,\\
+ R&=u^{16}+40u^{14}v^2+140u^{12}v^4+1400u^{10}v^6+8150u^8v^8\\
+  &\hspace{1.3em}{}+7000u^6v^{10}+3500u^4v^{12}+5000u^2v^{14}+625v^{16}.
+\end{align*}
+The next triple of parameters is $(uP,vQ,wR)$. Expansion gives
+\[
+                 \Psi(uP,vQ)=\Psi(u,v)R^2 .
+\]
+For the origin of the formulas, the Jacobi quartic
+$Y^2=X^4/5+2X^2+1$ has tripling coordinate $uP/(vQ)$ at $X=u/v$.
+This follows by doubling and adding with $\epsilon=1/5$ and $\delta=1$
+in \cite[\S2, (1)--(3)]{HF}. Here $Y=\sqrt{1661/5}\,w/v^2$
+need not be rational. Only the displayed integer identity is used.
+
+We check primitivity before iteration. Since $u$ and $v$ are coprime
+and $5\nmid u$, reduction of $P$ modulo $v$ and $Q$ modulo $u$
+gives $\gcd(P,v)=\gcd(Q,u)=1$. Also $P$ is odd,
+$P\equiv-u^8\bmod5$ and $3\mid P$. The identity
+\begin{align*}
+ &(24u^6+311u^4v^2+120u^2v^4-75v^6)P\\
+ &\quad+(-8u^6+3u^4v^2+240u^2v^4+1505v^6)Q=2^8 5^3v^{14}
+\end{align*}
+now gives $\gcd(P,Q)=1$. Thus $uP,vQ$ are coprime. The first
+remains even and prime to five, and gains a factor of three.
+The second is odd. Both are nonzero, and $R>0$.
+For $M=\max(|u|,|v|)$ the next maximum $M'$ is at most $306M^9$
+by summing absolute coefficients. Hence $3M'\le(3M)^9$.
+
+The numbers $x,y$ are odd, nonzero and coprime. We have
+$x^5-y^5=2u\Psi(u,v)$, and $\Psi(u,v)$ is odd and coprime to $u$
+by reduction modulo $u$. This proves the coprimalities in \eqref{five}.
+Taking the largest of the three absolute values as $c$ gives the sum
+relation, regardless of signs. Now $c\ge2|u|>N$ and
+$c\le2(2M)^5\le(3M)^5$. Use $18^5<2^{21}$.
+\end{proof}
+
 \section{The logarithmic error}
 
 \begin{lemma}\label{saving}
 For the rows of Theorem~\ref{thm:main}, take $(q,\sigma)=(2,1-3/m)$
 for the degree-four construction and $(q,\sigma)=(3,1-2/m)$ for
-either degree-nine construction. With $X,E$ from the table, the triples satisfy
+\eqref{four} and \eqref{six}. For \eqref{five} take
+$(q,\sigma)=(3,1-1/m)$. With $X,E$ from the table, the triples satisfy
 \begin{equation}\label{save}
   c\le X^{(q^2)^N},\qquad
   W_m(abc)\le (1-3/m)L-\sigma N\log q+\log E .
@@ -392,6 +463,19 @@ three is omitted. Additivity on the three coprime factors gives
 \]
 Here $\log v\le L/2-N\log3$, $\log s\le L/6$ and $\log r=L/3$.
 The three coefficients of $L$ sum to $1-3/m$.
+
+For \eqref{five}, put $A=\max(|x|,|y|)$, so $A^5\le c$.
+We have $|u|,|v|\le A$ and $1661w^2\le16A^4$, whence $w\le A^2$.
+Write $|u|=3^Nh$. Apply \eqref{cost} with exponents $5,1,2$ to
+the three coprime factors. For $G_m$ these exponents divide $m$
+when $10\mid m$. For $R_m$ they need only be at most $m$.
+The exceptional primes divide $6\cdot1661=9966$. Therefore
+\begin{align*}
+ W_m(abc)&\le(1-5/m)\log |xy|+(1-1/m)\log h+(1-2/m)\log w+\log9966\\
+ &\le(1-3/m)L-(1-1/m)N\log3+\log9966,
+\end{align*}
+where $\log h\le L/5-N\log3$. The factor $3^N$ here occurs in
+a first power, which accounts for the improved slope.
 \end{proof}
 
 \begin{proof}[Completion of Theorems~\ref{thm:main} and \ref{thm:equiv}]
@@ -408,6 +492,70 @@ estimate at any $A\le A_m$ would give one at $A_m$. This proves
 necessity and completes the description of the interval under $abc$.
 \end{proof}
 
+\section{A limit on the use of degree bounds}\label{transfer}
+
+One might try to deduce $abc$ from a single level by substituting
+rational functions for the original parameter and bounding the new
+factors by their degrees. The following pointwise comparison isolates
+the obstruction in this strategy. It is a statement about integers
+satisfying two numerical constraints.
+
+Write $w(v)$ for the coefficient of $\log p$ at a retained prime in
+either sum $W_m$, thus $1-\gcd(m,v)/m$ or $\lceil v/m\rceil-v/m$.
+Let $d\ge1$, $x,y,z\ge0$ and $r_1,\ldots,r_J\ge1$ be integers with
+\begin{equation}\label{profile}
+ x+y+z+\sum_jr_j=3d,\qquad
+ J+\mathbf1_{x>0}+\mathbf1_{y>0}+\mathbf1_{z>0}\ge d+2 .
+\end{equation}
+These are the degree count and the numerical Riemann--Hurwitz
+bound for three fibres of a degree-$d$ rational function in
+characteristic zero \cite[Ch.~II, \S5]{Sil}. Here $x,y,z$
+record the multiplicities of three marked source points, with zero
+for absence. The other points are counted over an algebraic closure.
+Set
+\[
+ \beta=1-3/m,\quad B=d\beta-\sum_j w(r_j),\quad
+ S=W_m(abc)-\beta L,\quad S'=W_m(a^xb^yc^z)-BL .
+\]
+The term $w(r_j)$ charges a new factor by its full degree bound.
+Indeed $w(ev)\le v w(e)$, so a factor $f$ satisfying
+$\log |f|\le qL+K$ contributes at most $w(e)(qL+K)$ at multiplicity
+$e$, accounting for its $q$ conjugate roots.
+
+\begin{theorem}\label{nogo}
+Under \eqref{profile}, if $B\le0$ then $S'\ge0$.
+If $B>0$ then $S'\ge S$. At $m=4$ every case with $B>0$
+has $x=y=z=1$ and $S'=S$.
+\end{theorem}
+\begin{proof}
+The first case is immediate. Since $w(r)\ge1-r/m$,
+$B\le d-J-(x+y+z)/m$. Positivity forces $J=d-1$,
+$x,y,z>0$ and $x+y+z<m$. For both weights,
+\[
+            w(v)-(e-1)v/m\le w(ev)\le v w(e)
+            \qquad(e,v\ge1).
+\]
+For the residue case use
+$\lceil v/m\rceil\le\lceil ev/m\rceil\le v\lceil e/m\rceil$.
+For the gcd case use
+$\gcd(m,ev)\le e\gcd(m,v)$ and $\gcd(m,e)\mid\gcd(m,ev)$.
+Sum the lower bounds at the retained primes. With
+$(n_1,n_2,n_3)=(a,b,c)$ and $(e_1,e_2,e_3)=(x,y,z)$, this gives
+\[
+ S'-S\ge\left(1-\frac{x+y+z}{m}-B\right)L+
+             \sum_{i=1}^3\frac{e_i-1}{m}(L-\log n_i)\ge0.
+\]
+For $m=4$, the three positive indices must be one and
+$0<B\le1/4$. Since $4B$ is integral, $B=1/4$.
+\end{proof}
+
+The identity profile $d=x=y=z=1$, $J=0$ attains equality.
+For any common error $E\ge0$, the inequalities $S'\ge-E$ for
+all profiles are therefore equivalent to $S\ge-E$.
+This leaves open methods that exploit the arithmetic of the new
+factors. The square in \eqref{quartic} is an example of information
+that the degree bound alone discards.
+
 \section{Formal verification and scope}
 
 The accompanying Lean~4.35.0 project pins Mathlib in its Lake
@@ -415,7 +563,11 @@ manifest. The definitions use natural numbers for $a,b$ and the
 factorization of $ab(a+b)$, and real logarithms. The height is the
 logarithm of the larger entry in the unreduced fraction minus the
 logarithm of their gcd. Entry points in the namespace \lean{Frey}
-are listed below.
+are listed below. For the combined statements see
+\lean{Height/Article.lean}. Its six entry points are in the global
+namespace. In particular \lean{weightedRadicalSimultaneousGap}
+chooses the triple before the level, and \lean{weightedRadicalGcdThreshold}
+takes the union of all the gcd rows.
 
 \begin{center}
 \small
@@ -429,18 +581,26 @@ Lemma~\ref{comparison} &
 Proposition~\ref{averaging} & \lean{complementLeast}, \lean{correctionSum}, \lean{characterAverage}\\
 Proposition~\ref{iter} & \lean{cubic\_iterate}, \lean{four\_growth}\\
 Proposition~\ref{iter6} & \lean{sixIdentity}, \lean{sixCoprime}, \lean{six\_growth}\\
-Lemma~\ref{saving} & \lean{saving3}, \lean{saving4}, \lean{sixFamily}, \lean{allResidueFamily}\\
+Proposition~\ref{iter10} & \lean{tenIdentity}, \lean{tenStep}, \lean{tenOrbitHeight}, \lean{tenSigns}, \lean{tenCross}\\
+Lemma~\ref{saving} & \lean{tenCost}, \lean{tenFamily}, \lean{saving3}, \lean{saving4}, \lean{sixFamily}, \lean{allResidueFamily}\\
 Theorem~\ref{thm:main} &
 \lean{Saving.log\_gap}, \lean{allResidueGap},
+\lean{tenSimultaneousGap}, \lean{tenResidueObstruction}, \lean{tenGcdObstruction}, \lean{tenNecessary},
 \lean{sixGap}, \lean{obstruction3}, \lean{obstruction4}, \lean{obstruction6},
 \lean{allResidueObstruction}, \lean{necessary}, \lean{allResidueNecessary}\\
 Theorem~\ref{thm:equiv} &
-\lean{thresholdEquivalence}, \lean{allResidueThreshold},
+\lean{thresholdEquivalence}, \lean{tenThreshold}, \lean{allResidueThreshold},
 \lean{forward}, \lean{reverse}, \lean{residue\_forward},
 \lean{residue\_reverse}\\
+Theorem~\ref{nogo} & \lean{Transfer.transfer\_limit}, \lean{Transfer.four\_exact}, \lean{Transfer.all\_profiles\_iff}\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+In Section~\ref{transfer} the two numerical conditions
+\eqref{profile} are hypotheses. Lean checks the arithmetic
+comparison under those conditions. The geometric interpretation
+and the historical identifications of the formulas are external.
 
 The proof of necessity has no $abc$ hypothesis. The conditional
 implications quantify over \lean{RationalABC}. The equivalence does
@@ -450,16 +610,25 @@ A separate reduction in \lean{Twists.lean} has an explicit
 finiteness hypothesis and is independent of the main results.
 
 \subsection*{Reproduction}
-The \href{https://github.com/tommac/abc-height-thresholds}{public proof repository}
+The \href{https://github.com/tommac/abc-height-thresholds/tree/code/fifth-power-orbit}{public proof repository}
 includes the sources and build instructions. Its verification script
 reports the axioms used by each theorem. We make no claim of priority.
 
 \begin{thebibliography}{9}
+\bibitem{BCDF}
+N. Billerey, I. Chen, L.~V. Dieulefait and N. Freitas,
+\emph{A multi-Frey approach to Fermat equations of signature $(r,r,p)$},
+Trans. Amer. Math. Soc. 371 (2019), 8651--8677.
+\href{https://arxiv.org/abs/1703.06530}{arXiv:1703.06530}.
 \bibitem{ESZB}
 J.~S. Ellenberg, M. Satriano and D. Zureick-Brown,
 \emph{Heights on stacks and a generalized Batyrev--Manin--Malle conjecture},
 \href{https://doi.org/10.1017/fms.2023.5}{Forum Math. Sigma (2023)}.
 \href{https://arxiv.org/abs/2106.11340v3}{arXiv:2106.11340v3}.
+\bibitem{HF}
+S.~G. Hosseini and R. Rezaeian Farashahi,
+\emph{Differential addition on Jacobi quartic curves},
+\href{https://arxiv.org/abs/2606.20892v1}{arXiv:2606.20892v1}.
 \bibitem{JKS}
 A. Jakhar, S.~K. Khanduja and N. Sangwan,
 \emph{On the discriminant of pure number fields},

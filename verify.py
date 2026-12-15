@@ -20,10 +20,15 @@ for p in files:
     check(f"import Height.{p.stem}\n" in imports, f"{p.name} is missing from the root")
     src = p.read_text()
     check(not re.search(r"\b(?:sorry|admit|axiom|native_decide|unsafe)\b", src), f"Review {p.name}")
-    check(src.count("namespace Frey\n") == 1, f"Check namespace of {p.name}")
+    namespace = "Frey.Transfer" if p.stem in {"Transfer", "TransferSmall"} else "Frey"
+    if p.stem == "Article":
+        namespace = ""
+        check(not re.search(r"^namespace ", src, re.M), "Check global article statements")
+    else:
+        check(src.count("namespace " + namespace + "\n") == 1, f"Check namespace of {p.name}")
     decls = re.findall(r"^(?:theorem|lemma) +([^\s({]+)", src, re.M)
     check(decls, f"No theorems in {p.name}")
-    names.extend("Frey." + d for d in decls)
+    names.extend((namespace + "." if namespace else "") + d for d in decls)
 check(len(set(names)) == len(names), "Duplicate theorem names")
 print(f"Checking {len(files)} source modules", flush=True)
 subprocess.run(["lake", "env", "lean", "--version"], cwd=root, check=True)
