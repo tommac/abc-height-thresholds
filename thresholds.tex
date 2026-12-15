@@ -1,0 +1,430 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1.04in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[T1]{fontenc}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LL}{\log\log}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\title[Logarithmic obstructions for weighted radicals]{Logarithmic endpoint obstructions for two weighted radicals in the \texorpdfstring{$abc$}{abc} conjecture}
+\author{Tom Maciejewski}
+\date{December 14, 2026}
+\subjclass[2020]{11D75, 11G50, 11Y16}
+\keywords{$abc$ conjecture, weighted radicals, height inequalities, polynomial iterations, Lean}
+\begin{document}
+\begin{abstract}
+Let $a,b$ be positive coprime integers and $c=a+b$.
+We study two prime sums on $abc$, one using the gcd of a valuation
+with $m$, the other using its residue modulo $m$.
+For every $m>3$, an upper bound for the Frey $j$-height in
+terms of the residue sum with bounded additive error requires
+a coefficient strictly greater than $6m/(m-3)$. At equality,
+explicit primitive triples force an additive error of at least
+$3(m-2)\log\log c/(m-3)-O_m(1)$. The same obstruction holds
+for the gcd sum when $4\mid m$. For $3\mid m$ the gcd sum
+requires at least $3\log\log c-O_m(1)$.
+The proof iterates two polynomial identities over the integers.
+Rational $abc$ implies sufficiency of every larger coefficient,
+and the family of these threshold statements implies rational $abc$.
+The arithmetic theorems are formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The two sums and the endpoint}
+
+At level $4$ a valuation divisible by four can be invisible to a
+height inequality. When two entries are
+fourth powers up to fixed factors, only a square may contribute
+an unbounded amount. Our first example of the effect is the following
+consequence of Theorem~\ref{thm:main}. With $H$ and $G_4$ as below,
+arbitrarily large primitive triples satisfy
+\[
+                  H-24G_4(abc)\ \ge\ 6\LL c-O(1).
+\]
+The construction forces a growing power of three into the square.
+The cost of this prime stays bounded even as its valuation grows.
+
+Throughout, write $n=abc$, $L=\log c$, with natural logarithms,
+and let $\rad(n)$ be the product of the primes dividing $n$.
+For an integer $m\ge1$ let $[t]_m$ be the least nonnegative
+residue of $t$ modulo $m$. Put
+\begin{align}
+ G_m(n)&=\sum_{\substack{p\mid n\\p\nmid 2m}}
+       \left(1-\frac{\gcd(m,v_p(n))}{m}\right)\log p,\label{G}\\
+ R_m(n)&=\frac1m\sum_{\substack{p\mid n\\p\nmid 2m}}
+                  [-v_p(n)]_m\log p.\label{R}
+\end{align}
+The omitted primes are fixed at each level.
+We use the absolute logarithmic height $h(r/s)=\log\max(|r|,|s|)$
+on reduced fractions. Define
+\[
+ H=h\left(\frac{256(a^2+ab+b^2)^3}{(abc)^2}\right),\qquad
+ A_m=\frac{6m}{m-3}\quad(m>3).
+\]
+The fraction is the $j$-invariant of $y^2=x(x-a)(x+b)$.
+All the results concern the explicit arithmetic functions
+\eqref{G} and \eqref{R}. No identification with a division-field
+discriminant is needed.
+
+\begin{theorem}\label{thm:main}
+Let $m>3$. For each row of the table, there exist primitive
+triples of arbitrarily large $c$ with
+\begin{equation}\label{gap}
+ H-A_m W_m(n)\ \ge\ B\LL c-C_m(B),\qquad
+ C_m(B)=B\LL40+A_m\log30+\log256.
+\end{equation}
+\[
+\begin{array}{ccc}
+\toprule
+\text{Condition}& B & \text{Degree of the iteration}\\
+\midrule
+W_m=R_m,\ \text{all }m>3 &3(m-2)/(m-3)&9\\
+W_m=G_m,\ 4\mid m &3(m-2)/(m-3)&9\\
+W_m=G_m,\ 3\mid m &3&4\\
+\bottomrule
+\end{array}
+\]
+In particular, a bound $H\le A_m W_m(n)+D\LL c+O_m(1)$
+requires $D\ge B$. In each case, a bound
+$H\le A W_m(n)+O_{m,A}(1)$ requires $A>A_m$.
+\end{theorem}
+
+The lower bounds for $B$ are necessary conditions. We do not know
+whether a matching logarithmic upper error holds. When $12\mid m$ the degree-nine iteration gives the stronger
+bound for $G_m$.
+
+\begin{theorem}\label{thm:equiv}
+Fix either choice $W$. Rational $abc$ is equivalent to the following
+assertion. For every $m>3$ in the corresponding rows of Theorem~\ref{thm:main},
+the set of real
+$A$ such that
+\begin{equation}\label{estimate}
+ H\le A W_m(n)+O_{m,A}(1)
+\end{equation}
+holds on all primitive positive triples is exactly $(A_m,\infty)$.
+For the sufficiency of $A>A_m$ under $abc$ one may take any
+$m>3$. Conversely, sufficiency for every $A>A_m$ at each of an
+unbounded set of levels already implies $abc$.
+\end{theorem}
+
+\subsection*{Relation to earlier work}
+The relation between $abc$ and height inequalities for elliptic curves
+is classical \cite[\S3]{Oe}. For the Weierstrass invariants and
+rational heights we follow \cite[Chs.~III and VIII]{Sil}.
+Ellenberg, Satriano and Zureick-Brown
+\cite[Definition~4.23]{ESZB} write $\Phi_m(u)$ for the least
+positive multiplier making $u\Phi_m(u)$ an $m$th power.
+Their local correction contributes $[-v_p(u)]_m\log p/m$.
+For the character interpretation see also \cite[\S3.2]{ESZB}.
+Thus $R_m$ is the contribution of these factors away from $2m$.
+It omits the separate term from the height on the coarse space.
+
+Nasserden and Xiao \cite[preprint, Theorems~1.4 and 2.8, \S6.2]{NX}
+study the stacky curve with three marked points of equal weight
+$m$. Their equations (6.19)--(6.20) use the product of the three
+power corrections and passage to large $m$ to recover $abc$.
+For a primitive triple the supports of its entries are disjoint,
+so the correction for $abc$ is the product of the three corrections.
+Our limiting argument follows this precedent. Their proof in
+\S5.2 uses cubic twists for the equal weights and quartic twists
+for mixed weights to obtain infinitely many points of bounded
+anticanonical height. Here the growing
+divisibility along an orbit gives a quantitative obstruction
+at the logarithmic scale.
+The gcd weight also occurs in specialization theory. An inertia
+generator of order $m$ raised to the $v$th power has order
+$m/\gcd(m,v)$, as in the specialization rule in
+\cite[Theorem~2.2]{KL}. The conditional exponent in
+\cite[(3.17)]{KL} gives $1-3/m$ after normalization in the case
+of three branch points of equal prime order $m$.
+The hypotheses on covers in that result are separate from
+our elementary prime sums. The local factor also appears explicitly
+in Jakhar, Khanduja and Sangwan \cite[Theorem~1.1]{JKS}. For an
+irreducible $x^m-u$ under their hypotheses at the primes of $m$,
+the exponent at $p\mid u$, $p\nmid m$ is $m-\gcd(m,v_p(u))$
+in the field discriminant.
+
+The polynomial identities used below belong to the transformations
+studied by Vid\=unas \cite[\S\S2 and 4]{Vid}.
+We give the integer iterations, including the coprimality checks,
+because the power of a fixed prime gained at each step is essential.
+Our focus is the explicit lower error in \eqref{gap} for the two
+weights. The known identities and the large-level passage are
+credited separately from this calculation.
+
+\section{Comparison and the conditional upper bound}
+
+\begin{lemma}\label{comparison}
+For all $m\ge1$ we have
+\begin{gather}
+ 6L-\log256\le H\le 6L+\log256,\label{height}\\
+ \log\rad(n)-3L/m-\log\rad(2m)
+ \le R_m(n)\le G_m(n)\le\log\rad(n).\label{sandwich}
+\end{gather}
+For fixed $m>2$, $G_m(n)-R_m(n)$ is unbounded on primitive triples.
+\end{lemma}
+\begin{proof}
+The Weierstrass invariants are $c_4=16(a^2+ab+b^2)$ and
+$\Delta=16(abc)^2$. Put $Q=a^2+ab+b^2$. Reducing $Q$ modulo
+$a,b,c$ shows $\gcd(Q,abc)=1$. Cancellation therefore removes a
+factor dividing $256$. Now $c^2/2\le Q\le c^2$ and $abc\le c^3$,
+giving \eqref{height}.
+
+Write $v=v_p(n)>0$. If $v$ is a multiple of $m$ both weights
+vanish and $1-v/m\le0$. Otherwise $\gcd(m,v)\le[v]_m\le v$.
+Consequently each residue weight is at least $1-v/m$ and at most
+the gcd weight. Use $\sum_{p\mid n}v_p(n)\log p=\log n\le3L$
+and charge the omitted primes at most $\log\rad(2m)$.
+Finally, take $a=p^{m-1}$ and $b=1$ for a prime $p>2m$.
+The difference at $p$ alone is $(m-2)\log p/m$, and every other
+term in the difference is nonnegative.
+\end{proof}
+
+\begin{proposition}\label{averaging}
+Write $\widehat G_m$ for the sum in \eqref{G} with every prime
+dividing $n$ retained. Then
+\[
+                \widehat G_m(n)=
+           \frac{2}{m^2}\sum_{j=0}^{m-1}\log\Phi_m(n^j).
+\]
+\end{proposition}
+\begin{proof}
+For $v=v_p(n)$ put $g=\gcd(m,v)$. The exponent of $p$ in
+$\Phi_m(n^j)$ is $[-jv]_m$. Pair the residues $j$ and $-j$.
+Their two corrections sum to $m$ unless $m\mid jv$, in which
+case both are zero. Exactly $g$ classes are exceptional since
+$m\mid jv$ is equivalent to $m/g\mid j$. Doubling the sum of
+the corrections therefore gives $m(m-g)$. Multiply by $\log p$
+and sum over $p$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound and converse in Theorem~\ref{thm:equiv}]
+Write rational $abc$ in the equivalent form
+\[
+ \forall\delta>0\quad (1-\delta)L\le\log\rad(n)+O_\delta(1).
+\]
+For $A>A_m$ choose $\delta=1-3/m-6/A>0$.
+By \eqref{sandwich}, $W_m(n)\ge(6/A)L-O_{m,A}(1)$.
+Apply \eqref{height}.
+
+In the reverse direction fix $\delta>0$ and take an available level
+$m>3+6/\delta$. Then $A=A_m+3\delta\le6(1+\delta)$.
+By \eqref{estimate} and the other sides of \eqref{height}
+and \eqref{sandwich},
+$6L\le6(1+\delta)\log\rad(n)+O_{m,\delta}(1)$.
+Use $1/(1+\delta)\ge1-\delta$. Only one fixed level is used
+for each $\delta$.
+\end{proof}
+
+\section{Two integer iterations}
+
+For $U,D>0$ and $e\mid m$ one has
+\begin{equation}\label{cost}
+ G_m(DU^e)\le\log\rad(D)+(1-e/m)\log U .
+\end{equation}
+Indeed, pay at most $\log p$ at each prime of $D$. For any
+remaining prime of $U$, its valuation in $DU^e$ is divisible
+by $e$, so the gcd is at least $e$. If all primes of $D$
+divide $2m$, omit the first term.
+For $R_m$ the same upper bound holds whenever $1\le e\le m$.
+To see this, let $t=v_p(U)$. Away from $D$ use
+\[
+             [-et]_m=[(m-e)t]_m\le(m-e)t.
+\]
+This is where the restriction $e\mid m$ disappears. Both prime
+sums are additive on coprime products.
+
+\begin{proposition}\label{iter}
+For every integer $N\ge0$ each of the following rows can be realized
+by positive coprime $a,b$, with $c=a+b>N$ and positive integral
+auxiliary variables.
+\begin{align}
+ abc&=6(2^Nu)^3,& 3^{3^N}&\le c,\quad 2c\le6^{4^N},\label{cub}\\
+ bc&=10u^4,\qquad a=(3^Nv)^2,& 10^{9^N}&\le c,\quad 4c\le40^{9^N}.
+ \label{four}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For \eqref{cub}, start with $(a,b,c)=(2,1,3)$, and maintain $a>b$
+and $3\mid abc$. Form
+\[
+       B=b(2a+b)^3,\qquad F=c(a-b)^3,\qquad C=a(a+2b)^3.
+\]
+Expansion gives $B+F=C$. This is the degree-one polynomial case
+$P=z-2$, $R=1+z$, $Q=1-2z$ of the identity in \cite[\S4, (43)]{Vid},
+with $z=-b/a$. The pairs $(b,c)$, $(b,a-b)$ and $(2a+b,c)$ are
+coprime. Any common prime of $2a+b$ and $a-b$ divides $3b$
+and must equal $3$. But $3\mid a-b$ and $3\mid abc$ together
+would force $3$ to divide both $a$ and $b$.
+Thus $\gcd(B,F)=1$, and $B>1$ excludes equality. Take $B,F$ in
+decreasing order as the new summands.
+
+We have
+\[
+ BFC=abc\,w^3,\qquad w=(a+2b)(2a+b)(a-b).
+\]
+One factor of $w$ is even, whether $a$ is even, $b$ is even,
+or both are odd. This proves the product induction with the new
+$u$ equal to $uw/2$. Finally $c^3\le C\le8c^4$, so that
+$2C\le(2c)^4$. Iteration gives the bounds in \eqref{cub}.
+
+For \eqref{four}, begin with $(a,b,c)=(9,1,10)$ and maintain
+$a$ odd and $3\mid a$. Define
+\[
+ P=4b^2-3a^2,\qquad Q=a^2+8ab+4b^2,\qquad
+ T=a^4-24bc(b^2+c^2).
+\]
+The next triple is
+\[
+               A=aT^2,\qquad B=bP^4,\qquad C=cQ^4 .
+\]
+Direct expansion gives $A+B=C$. On setting $z=b/c$, the
+polynomials $-P/c^2,Q/c^2,T/c^4$ are precisely the last triple
+in the table at the end of \cite[\S2]{Vid}. Both $P$ and $T$
+are odd and hence nonzero, and $3\mid T$. Thus $A$ is again
+odd and divisible by three.
+
+To check primitivity it suffices to check $\gcd(B,C)=1$.
+We have $Q\equiv a^2\bmod b$ and $P\equiv b^2\bmod c$.
+Also $Q-P=4a(a+2b)$. The odd number $P$ is coprime to $a$,
+and $P\equiv-2a^2\bmod(a+2b)$, where $\gcd(a,a+2b)=1$.
+Hence $\gcd(P,Q)=1$.
+
+If $bc=10u^4$ then $BC=10(u|P|Q)^4$. If $a=(3^Nv)^2$ then
+$A=(3^{N+1}v|T|/3)^2$. Finally $c^2\le Q\le4c^2$ gives
+$c^9\le C$ and $4C\le(4c)^9$. Both initial triples and both
+strict increases give $c>N$ at step $N$.
+\end{proof}
+
+\section{The logarithmic error}
+
+\begin{lemma}\label{saving}
+For the rows of Theorem~\ref{thm:main}, take $(q,s)=(2,1-3/m)$
+for the degree-four construction and $(q,s)=(3,1-2/m)$ for
+the degree-nine construction. Then the respective triples satisfy
+\begin{equation}\label{save}
+  c\le40^{(q^2)^N},\qquad
+  W_m(abc)\le (1-3/m)L-sN\log q+\log30 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The bound for $c$ is immediate. In \eqref{cub}, the only primes
+of $6\cdot2^{3N}$ divide $2m$. Therefore \eqref{cost} gives
+$G_m(abc)\le(1-3/m)\log u$. Since $abc\le c^3$,
+$\log u\le L-N\log2$.
+
+In \eqref{four} the factors $a$ and $bc$ are coprime.
+Apply the appropriate form of \eqref{cost} with $D=10$ to $bc$
+and with $D=3^{2N}$ to $a$. The latter costs at most $\log3$
+at the exceptional prime. We find
+\[
+ W_m(abc)\le\log30+(1-4/m)\log u+(1-2/m)\log v.
+\]
+Now $\log u\le L/2$ and $\log v\le L/2-N\log3$.
+This gives the stated saving. At level four the coefficient
+of $\log u$ is zero.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{thm:main} and \ref{thm:equiv}]
+The cancellation $A_m(1-3/m)=6$ and \eqref{height} give
+\[
+ H-A_mW_m(n)\ge A_m sN\log q-A_m\log30-\log256 .
+\]
+Taking two logarithms in the size bound of \eqref{save} gives
+$\LL c\le2N\log q+\LL40$.
+Thus \eqref{gap} follows with $B=A_ms/2$. As $c>N$ and $N$ is
+arbitrary, a smaller coefficient of $\LL c$ is impossible.
+In particular $D=0$ fails. Since $W_m\ge0$, a bounded-error
+estimate at any $A\le A_m$ would give one at $A_m$. This proves
+necessity and completes the description of the interval under $abc$.
+\end{proof}
+
+\section{Formal verification and scope}
+
+The accompanying Lean~4.35.0 project pins Mathlib in its Lake
+manifest. The definitions use natural numbers for $a,b$ and the
+factorization of $ab(a+b)$, and real logarithms. The height is the
+logarithm of the larger entry in the unreduced fraction minus the
+logarithm of their gcd. Entry points in the namespace \lean{Frey}
+are listed below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.27\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}
+\toprule
+Statement & Lean declarations\\
+\midrule
+Lemma~\ref{comparison} &
+\lean{heightBounds}, \lean{residue\_squeeze}, \lean{tripleCost},
+\lean{omission}, \lean{residue\_unbounded\_gap}\\
+Proposition~\ref{averaging} & \lean{complementLeast}, \lean{correctionSum}, \lean{characterAverage}\\
+Proposition~\ref{iter} & \lean{cubic\_iterate}, \lean{four\_growth}\\
+Lemma~\ref{saving} & \lean{saving3}, \lean{saving4}, \lean{allResidueFamily}\\
+Theorem~\ref{thm:main} &
+\lean{Saving.log\_gap}, \lean{allResidueGap},
+\lean{obstruction3}, \lean{obstruction4},
+\lean{allResidueObstruction}, \lean{necessary}, \lean{allResidueNecessary}\\
+Theorem~\ref{thm:equiv} &
+\lean{thresholdEquivalence}, \lean{allResidueThreshold},
+\lean{forward}, \lean{reverse}, \lean{residue\_forward},
+\lean{residue\_reverse}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof of necessity has no $abc$ hypothesis. The conditional
+implications quantify over \lean{RationalABC}. The equivalence does
+not establish that statement. The proof uses polynomial identities
+directly, without any assumption on the rank of an elliptic curve.
+A separate reduction in \lean{Twists.lean} has an explicit
+finiteness hypothesis and is independent of the main results.
+
+\subsection*{Reproduction and disclosure}
+The \href{https://github.com/tommac/abc-height-thresholds}{public proof repository}
+includes the sources, build instructions and a theorem-by-theorem
+axiom audit. OpenAI Codex assisted with the constructions, literature
+search, manuscript and Lean proofs. We make no claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{ESZB}
+J.~S. Ellenberg, M. Satriano and D. Zureick-Brown,
+\emph{Heights on stacks and a generalized Batyrev--Manin--Malle conjecture},
+\href{https://doi.org/10.1017/fms.2023.5}{Forum Math. Sigma (2023)}.
+\href{https://arxiv.org/abs/2106.11340v3}{arXiv:2106.11340v3}.
+\bibitem{JKS}
+A. Jakhar, S.~K. Khanduja and N. Sangwan,
+\emph{On the discriminant of pure number fields},
+\href{https://doi.org/10.4064/cm8257-11-2020}{Colloq. Math. 167 (2022), 149--157}.
+\bibitem{KL}
+J. K\"onig and F. Legrand,
+\emph{Density results for specialization sets of Galois covers},
+\href{https://doi.org/10.1017/S1474748019000537}{J. Inst. Math. Jussieu}.
+\href{https://arxiv.org/abs/1904.05051v2}{arXiv:1904.05051v2}.
+\bibitem{NX}
+B. Nasserden and S.~Y. Xiao,
+\emph{Heights and quantitative arithmetic on stacky curves},
+\href{https://doi.org/10.4153/S0008414X24000075}{Canad. J. Math. 77 (2025), 481--534}.
+\href{https://arxiv.org/abs/2108.04411v1}{arXiv:2108.04411v1}.
+\bibitem{Oe}
+J. Oesterl\'e, \emph{Nouvelles approches du « théorème » de Fermat},
+Ast\'erisque 161--162 (1988), Exp.~694, 165--186.
+\href{https://www.numdam.org/item/SB_1987-1988__30__165_0/}{Numdam}.
+\bibitem{Sil}
+J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second ed., Graduate Texts in Mathematics 106, Springer, 2009.
+\href{https://doi.org/10.1007/978-0-387-09494-6}{DOI}.
+\bibitem{Vid}
+R. Vid\=unas, \emph{Transformations of hypergeometric elliptic integrals},
+\href{https://arxiv.org/abs/0811.4641v1}{arXiv:0811.4641v1}.
+\end{thebibliography}
+\end{document}
