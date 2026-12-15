@@ -12,6 +12,10 @@ For positive coprime integers a and b, put c = a + b. Two functions measure how 
 
 At level six the seed 81 + 44 = 125 generates coprime triples t² + 44s⁶ = r³. At step N, the integer t is divisible by 3^(N+1) and 125^(3^N) ≤ r³ ≤ 125^(9^N). This raises the lower bound on the coefficient of log log c from 3 for the cubic construction to 4 at this level. See [the recurrence](lean/Height/SixOrbit.lean), [the prime-sum estimate](lean/Height/SixBound.lean) and [the height gap](lean/Height/SixGap.lean).
 
+## Independent verification
+
+certXiv awarded the paper TCB-0 following an independent Lean 4.35.0 replay. The runner reports 19 compiled files and 50 kernel-checked theorems. All seven references passed. The 11 author mappings have paper-level evidence only. See the [replay report](https://certxiv.org/api/v1/jobs/job-9728d56c2bcd) for the external check and [VERIFICATION.txt](VERIFICATION.txt) for the separate local axiom audit.
+
 ## Reproduce
 
 Install [elan](https://github.com/leanprover/elan), Git and Python 3.10 or newer. From the root of a clean checkout run
