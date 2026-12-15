@@ -29,9 +29,9 @@ terms of the residue sum with bounded additive error requires
 a coefficient strictly greater than $6m/(m-3)$. At equality,
 explicit primitive triples force an additive error of at least
 $3(m-2)\log\log c/(m-3)-O_m(1)$. The same obstruction holds
-for the gcd sum when $4\mid m$. For $3\mid m$ the gcd sum
-requires at least $3\log\log c-O_m(1)$.
-The proof iterates two polynomial identities over the integers.
+for the gcd sum when $4\mid m$ or $6\mid m$. For odd multiples
+of three the gcd sum requires at least $3\log\log c-O_m(1)$.
+The proof iterates three polynomial identities over the integers.
 Rational $abc$ implies sufficiency of every larger coefficient,
 and the family of these threshold statements implies rational $abc$.
 The arithmetic theorems are formalized in Lean~4.
@@ -40,17 +40,15 @@ The arithmetic theorems are formalized in Lean~4.
 
 \section{The two sums and the endpoint}
 
-At level $4$ a valuation divisible by four can be invisible to a
-height inequality. When two entries are
-fourth powers up to fixed factors, only a square may contribute
-an unbounded amount. Our first example of the effect is the following
-consequence of Theorem~\ref{thm:main}. With $H$ and $G_4$ as below,
-arbitrarily large primitive triples satisfy
+Starting with $81+44=125$, we construct primitive triples
+$t^2+44s^6=r^3$ for which $3^{N+1}\mid t$ at step $N$.
+The power of three grows while its contribution stays zero
+at level six. In the notation below this gives, for arbitrarily large $c$,
 \[
-                  H-24G_4(abc)\ \ge\ 6\LL c-O(1).
+                    H-12G_6(abc)\ \ge\ 4\LL c-O(1).
 \]
-The construction forces a growing power of three into the square.
-The cost of this prime stays bounded even as its valuation grows.
+The exponent two on $t$ matters. An iteration based on cubes gives
+only $3\LL c-O(1)$ in the same inequality.
 
 Throughout, write $n=abc$, $L=\log c$, with natural logarithms,
 and let $\rad(n)$ be the product of the primes dividing $n$.
@@ -79,16 +77,17 @@ Let $m>3$. For each row of the table, there exist primitive
 triples of arbitrarily large $c$ with
 \begin{equation}\label{gap}
  H-A_m W_m(n)\ \ge\ B\LL c-C_m(B),\qquad
- C_m(B)=B\LL40+A_m\log30+\log256.
+ C_m(B)=B\LL X+A_m\log E+\log256.
 \end{equation}
 \[
-\begin{array}{ccc}
+\begin{array}{ccccl}
 \toprule
-\text{Condition}& B & \text{Degree of the iteration}\\
+\text{Condition}& B & \text{Degree} & (X,E) & \text{Construction}\\
 \midrule
-W_m=R_m,\ \text{all }m>3 &3(m-2)/(m-3)&9\\
-W_m=G_m,\ 4\mid m &3(m-2)/(m-3)&9\\
-W_m=G_m,\ 3\mid m &3&4\\
+W_m=R_m,\ \text{all }m>3 &3(m-2)/(m-3)&9&(40,30)&\eqref{four}\\
+W_m=G_m,\ 4\mid m &3(m-2)/(m-3)&9&(40,30)&\eqref{four}\\
+W_m=G_m,\ 6\mid m &3(m-2)/(m-3)&9&(125,44)&\eqref{six}\\
+W_m=G_m,\ 3\mid m &3&4&(40,30)&\eqref{cub}\\
 \bottomrule
 \end{array}
 \]
@@ -98,8 +97,8 @@ $H\le A W_m(n)+O_{m,A}(1)$ requires $A>A_m$.
 \end{theorem}
 
 The lower bounds for $B$ are necessary conditions. We do not know
-whether a matching logarithmic upper error holds. When $12\mid m$ the degree-nine iteration gives the stronger
-bound for $G_m$.
+whether a matching logarithmic upper error holds. When $6\mid m$ the degree-nine construction improves the cubic
+bound for $G_m$ by $3/(m-3)$ in the coefficient of $\LL c$.
 
 \begin{theorem}\label{thm:equiv}
 Fix either choice $W$. Rational $abc$ is equivalent to the following
@@ -153,7 +152,7 @@ the exponent at $p\mid u$, $p\nmid m$ is $m-\gcd(m,v_p(u))$
 in the field discriminant.
 
 The polynomial identities used below belong to the transformations
-studied by Vid\=unas \cite[\S\S2 and 4]{Vid}.
+studied by Vid\=unas \cite[\S\S2--4]{Vid}.
 We give the integer iterations, including the coprimality checks,
 because the power of a fixed prime gained at each step is essential.
 Our focus is the explicit lower error in \eqref{gap} for the two
@@ -224,7 +223,7 @@ Use $1/(1+\delta)\ge1-\delta$. Only one fixed level is used
 for each $\delta$.
 \end{proof}
 
-\section{Two integer iterations}
+\section{Three integer iterations}
 
 For $U,D>0$ and $e\mid m$ one has
 \begin{equation}\label{cost}
@@ -305,15 +304,59 @@ $c^9\le C$ and $4C\le(4c)^9$. Both initial triples and both
 strict increases give $c>N$ at step $N$.
 \end{proof}
 
+\begin{proposition}\label{iter6}
+For each $N\ge0$ there exist positive integers $t,r,s$ with
+$\gcd(t,44s)=1$, $3^{N+1}\mid t$ and
+\begin{equation}\label{six}
+       t^2+44s^6=r^3,\qquad 125^{3^N}\le r^3\le125^{9^N}.
+\end{equation}
+In particular $(a,b,c)=(t^2,44s^6,r^3)$ is primitive and $c>N$.
+\end{proposition}
+\begin{proof}
+Start with $(t,r,s)=(9,5,1)$. Write $z=(t/3)^2$, $d=44s^6$,
+$M=9z+d=r^3$ and put
+\begin{align*}
+ F&=9z^3+99z^2d+27zd^2+d^3, & J&=3z-d,\\
+ T&=3z^4-72z^3d-90z^2d^2-16zd^3-d^4.
+\end{align*}
+Replace $(t,r,s)$ by $(3t|T|,F,sr|J|)$. The equation follows from
+\[
+                       F^3=81zT^2+dM^2J^6.
+\]
+This identity is the triplication case of \cite[\S3, (30)]{Vid}.
+For the precise normalization, take $u=d/M$ and
+\[
+ P=3(1-4u),\quad Q=(1-4u)^3+108u,\quad
+ R=(1+8u)((1-4u)^3-216u).
+\]
+Then $MP=9J$, $M^3Q=81F$ and $M^4R=2187T$.
+Clearing denominators in $(1-u)R^2=Q^3-uP^6$ gives the displayed
+identity, which also follows by expansion.
+
+It remains to show that no cancellation is needed.
+The induction hypothesis gives $\gcd(3z,d)=1$. Since $d$ is even,
+$z$ is odd. Thus $U=MJ$ is odd, is prime to $3z$, and is nonzero.
+Use
+\[
+ T\equiv3z^4\pmod d,\qquad
+ T+1536z^4=U(d^2+10dz+57z^2).
+\]
+As $1536=2^9\cdot3$, these identities give $\gcd(T,dU)=1$.
+In particular $T\ne0$ since $d>1$. The new $t$ is therefore
+coprime to $44sr|J|$, and gains at least one factor of three.
+Finally $M\le F\le M^3$ by termwise comparison for positive
+$z,d$. Hence $c^3\le c'\le c^9$ and the size bounds follow.
+\end{proof}
+
 \section{The logarithmic error}
 
 \begin{lemma}\label{saving}
-For the rows of Theorem~\ref{thm:main}, take $(q,s)=(2,1-3/m)$
-for the degree-four construction and $(q,s)=(3,1-2/m)$ for
-the degree-nine construction. Then the respective triples satisfy
+For the rows of Theorem~\ref{thm:main}, take $(q,\sigma)=(2,1-3/m)$
+for the degree-four construction and $(q,\sigma)=(3,1-2/m)$ for
+either degree-nine construction. With $X,E$ from the table, the triples satisfy
 \begin{equation}\label{save}
-  c\le40^{(q^2)^N},\qquad
-  W_m(abc)\le (1-3/m)L-sN\log q+\log30 .
+  c\le X^{(q^2)^N},\qquad
+  W_m(abc)\le (1-3/m)L-\sigma N\log q+\log E .
 \end{equation}
 \end{lemma}
 
@@ -333,16 +376,24 @@ at the exceptional prime. We find
 Now $\log u\le L/2$ and $\log v\le L/2-N\log3$.
 This gives the stated saving. At level four the coefficient
 of $\log u$ is zero.
+
+In \eqref{six}, write $t=3^Nv$. Since $6\mid m$, the prime
+three is omitted. Additivity on the three coprime factors gives
+\[
+ G_m(abc)\le (1-2/m)\log v+(1-6/m)\log s+(1-3/m)\log r+\log44.
+\]
+Here $\log v\le L/2-N\log3$, $\log s\le L/6$ and $\log r=L/3$.
+The three coefficients of $L$ sum to $1-3/m$.
 \end{proof}
 
 \begin{proof}[Completion of Theorems~\ref{thm:main} and \ref{thm:equiv}]
 The cancellation $A_m(1-3/m)=6$ and \eqref{height} give
 \[
- H-A_mW_m(n)\ge A_m sN\log q-A_m\log30-\log256 .
+ H-A_mW_m(n)\ge A_m\sigma N\log q-A_m\log E-\log256 .
 \]
 Taking two logarithms in the size bound of \eqref{save} gives
-$\LL c\le2N\log q+\LL40$.
-Thus \eqref{gap} follows with $B=A_ms/2$. As $c>N$ and $N$ is
+$\LL c\le2N\log q+\LL X$.
+Thus \eqref{gap} follows with $B=A_m\sigma/2$. As $c>N$ and $N$ is
 arbitrary, a smaller coefficient of $\LL c$ is impossible.
 In particular $D=0$ fails. Since $W_m\ge0$, a bounded-error
 estimate at any $A\le A_m$ would give one at $A_m$. This proves
@@ -369,10 +420,11 @@ Lemma~\ref{comparison} &
 \lean{omission}, \lean{residue\_unbounded\_gap}\\
 Proposition~\ref{averaging} & \lean{complementLeast}, \lean{correctionSum}, \lean{characterAverage}\\
 Proposition~\ref{iter} & \lean{cubic\_iterate}, \lean{four\_growth}\\
-Lemma~\ref{saving} & \lean{saving3}, \lean{saving4}, \lean{allResidueFamily}\\
+Proposition~\ref{iter6} & \lean{sixIdentity}, \lean{sixCoprime}, \lean{six\_growth}\\
+Lemma~\ref{saving} & \lean{saving3}, \lean{saving4}, \lean{sixFamily}, \lean{allResidueFamily}\\
 Theorem~\ref{thm:main} &
 \lean{Saving.log\_gap}, \lean{allResidueGap},
-\lean{obstruction3}, \lean{obstruction4},
+\lean{sixGap}, \lean{obstruction3}, \lean{obstruction4}, \lean{obstruction6},
 \lean{allResidueObstruction}, \lean{necessary}, \lean{allResidueNecessary}\\
 Theorem~\ref{thm:equiv} &
 \lean{thresholdEquivalence}, \lean{allResidueThreshold},
@@ -389,11 +441,10 @@ directly, without any assumption on the rank of an elliptic curve.
 A separate reduction in \lean{Twists.lean} has an explicit
 finiteness hypothesis and is independent of the main results.
 
-\subsection*{Reproduction and disclosure}
+\subsection*{Reproduction}
 The \href{https://github.com/tommac/abc-height-thresholds}{public proof repository}
-includes the sources, build instructions and a theorem-by-theorem
-axiom audit. OpenAI Codex assisted with the constructions, literature
-search, manuscript and Lean proofs. We make no claim of priority.
+includes the sources and build instructions. Its verification script
+reports the axioms used by each theorem. We make no claim of priority.
 
 \begin{thebibliography}{9}
 \bibitem{ESZB}

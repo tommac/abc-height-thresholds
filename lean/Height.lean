@@ -15,3 +15,6 @@ public import Height.Twists
 public import Height.Character
 public import Height.AllLevels
 public import Height.AllSharp
+public import Height.SixOrbit
+public import Height.SixBound
+public import Height.SixGap

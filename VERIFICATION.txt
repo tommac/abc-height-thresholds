@@ -1,22 +1,25 @@
-Checking 15 source modules
+Checking 18 source modules
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-✔ [2081/2097] Built Height.Frey (15s)
-✔ [2082/2097] Built Height.Endpoint (3.4s)
-✔ [2083/2097] Built Height.Twists (3.4s)
-✔ [2084/2097] Built Height.Character (3.3s)
-✔ [2085/2097] Built Height.PowerCost (1.7s)
-✔ [2086/2097] Built Height.Quartic (1.7s)
-✔ [2087/2097] Built Height.Four (2.5s)
-✔ [2088/2097] Built Height.Exceptions (1.4s)
-✔ [2089/2097] Built Height.Orbit (1.7s)
-✔ [2090/2097] Built Height.CubeOrbit (1.4s)
-✔ [2091/2097] Built Height.Families (1.6s)
-✔ [2092/2097] Built Height.Sharp (1.6s)
-✔ [2093/2097] Built Height.Stacky (1.6s)
-✔ [2094/2097] Built Height.AllLevels (1.6s)
-✔ [2095/2097] Built Height.AllSharp (1.5s)
-✔ [2096/2097] Built Height (1.3s)
-Build completed successfully (2097 jobs).
+✔ [2081/2100] Built Height.SixOrbit (11s)
+✔ [2082/2100] Built Height.Frey (12s)
+✔ [2083/2100] Built Height.PowerCost (1.8s)
+✔ [2084/2100] Built Height.Endpoint (1.0s)
+✔ [2085/2100] Built Height.Character (1.0s)
+✔ [2086/2100] Built Height.Quartic (1.7s)
+✔ [2087/2100] Built Height.Twists (1.8s)
+✔ [2088/2100] Built Height.Four (1.0s)
+✔ [2089/2100] Built Height.Exceptions (1.4s)
+✔ [2090/2100] Built Height.Orbit (1.6s)
+✔ [2091/2100] Built Height.CubeOrbit (4.8s)
+✔ [2092/2100] Built Height.Families (1.5s)
+✔ [2093/2100] Built Height.Sharp (1.4s)
+✔ [2094/2100] Built Height.Stacky (1.6s)
+✔ [2095/2100] Built Height.SixBound (1.7s)
+✔ [2096/2100] Built Height.AllLevels (1.6s)
+✔ [2097/2100] Built Height.AllSharp (1.4s)
+✔ [2098/2100] Built Height.SixGap (1.3s)
+✔ [2099/2100] Built Height (1.1s)
+Build completed successfully (2100 jobs).
 'Frey.negativeResidueBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.residuePowerWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.residueExceptionCost' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -125,6 +128,18 @@ Build completed successfully (2097 jobs).
 'Frey.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.thresholdEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.six_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.six_loglog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.sixFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.sixGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.obstruction6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.sixIdentity' depends on axioms: [propext, Quot.sound]
+'Frey.sixBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.six_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.sixFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.sixCoprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.six_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frey.six_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.residueWeightBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.residueNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.residue_le_tame' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -161,4 +176,4 @@ Build completed successfully (2097 jobs).
 'Frey.boundedTwistReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.finitePairsOfDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Frey.finiteJOfDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS. 144 theorem reports. Only Classical.choice, Quot.sound, propext allowed.
+PASS. 156 theorem reports. Only Classical.choice, Quot.sound, propext allowed.
