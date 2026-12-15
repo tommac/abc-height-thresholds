@@ -1,6 +1,8 @@
 # Logarithmic endpoint obstructions for two weighted radicals in the abc conjecture
 
-Tom Maciejewski · [Preprint](thresholds.pdf) · [LaTeX](thresholds.tex) · [Claim map](CLAIMS.md) · [Local audit](VERIFICATION.txt)
+**[Published in certXiv · certxiv:2612.00105v1](https://certxiv.org/abs/certxiv:2612.00105v1)**
+
+Tom Maciejewski · [Linked PDF](thresholds.pdf) · [LaTeX](thresholds.tex) · [Claim map](CLAIMS.md) · [Local audit](VERIFICATION.txt)
 
 For positive coprime integers a and b, put c = a + b. Two functions measure how much of the prime factorization of abc remains visible at level m. One uses gcds and one uses residues. Their difference is unbounded, but on the levels studied in the paper they have the same threshold for a bounded-error estimate for the Frey j-height.
 
@@ -25,4 +27,10 @@ The first run needs network access for the toolchain and pinned dependencies. Th
 
 `cd lean && lake build` builds all the proofs independently of the Python audit. To inspect the precise hypotheses start with [AllSharp](lean/Height/AllSharp.lean) and [Sharp](lean/Height/Sharp.lean). The supplementary [Twists](lean/Height/Twists.lean) reduction ends at an explicitly stated Diophantine hypothesis. It is outside the proof of the paper's results.
 
-To rebuild the PDF run `tectonic thresholds.tex`. The manuscript identifies the source of the polynomial transformations and the earlier work on stacky heights. This release is a preprint.
+To rebuild the PDF run `tectonic thresholds.tex`. The manuscript identifies the source of the polynomial transformations and the earlier work on stacky heights.
+
+## Cite the article
+
+Tom Maciejewski. “[Logarithmic endpoint obstructions for two weighted radicals in the abc conjecture](https://certxiv.org/abs/certxiv:2612.00105v1).” *certXiv* (2026), certxiv:2612.00105v1. [BibTeX](citation.bib).
+
+The [source snapshot submitted for independent replay](https://github.com/tommac/abc-height-thresholds/tree/873cb13923f77df3e5440f4453854f79f07d8d8e) preserves the original PDF. The distribution copy above adds the permanent edition link and PDF metadata. All theorem statements, proofs and Lean sources are unchanged. Use the [article page](https://certxiv.org/abs/certxiv:2612.00105v1) for the current verification record.

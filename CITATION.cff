@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the certXiv article for these proofs."
+title: "Logarithmic endpoint obstructions for two weighted radicals in the abc conjecture"
+type: software
+authors:
+  - family-names: Maciejewski
+    given-names: Tom
+url: "https://certxiv.org/abs/certxiv:2612.00105v1"
+repository-code: "https://github.com/tommac/abc-height-thresholds"
+version: "1.0.0"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Maciejewski
+      given-names: Tom
+  title: "Logarithmic endpoint obstructions for two weighted radicals in the abc conjecture"
+  journal: certXiv
+  year: 2026
+  url: "https://certxiv.org/abs/certxiv:2612.00105v1"
+  notes: "certxiv:2612.00105v1"
